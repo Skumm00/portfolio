@@ -47,7 +47,7 @@ export default function Home() {
 
           {/* Introduction Section */}
           <div className="py-1">
-            hi! im eden, a 16 year old from vancouver who loves math, learning and building stuff. im interested in building things that are useful to others. outside of school and coding i like playing badminton and the piano. hope you find what you're looking for here!
+            hi! im eden, a 17 year old from vancouver who loves math, learning and building stuff. im interested in building things that are useful to others. outside of school and coding i like playing badminton and the piano. hope you find what you're looking for here!
           </div>
           
           <div className="my-3 border-t border-neutral-200 dark:border-neutral-700" />
