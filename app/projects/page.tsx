@@ -27,11 +27,12 @@ const projectData = [
   },
   {
     icon: null,
-    title: 'Dushu',
-    subtitle: 'Web app to analyze Mandarin texts for complexity and readability',
+    title: 'yelaoshi',
+	link: 'https://yelaoshi.vercel.app',
+    subtitle: 'anki wrapper with text-to-speech for mandarin class',
     date: '2025',
-    description: 'Built a web app to analyze Mandarin texts and determine complexity, lexile equivalent level, and readability. Used various language databases, APIs, Jieba, Fly.io, and scrapers to create a library of personalized texts based on the user\'s Mandarin level.',
-    tags: ['Python', 'Jieba', 'Fly.io', 'NLP', 'Web Scraping', 'Next.js'],
+    description: 'Built a web app to support anki flashcards, dictation testing, and audio testing. Used Fish audio API, Jieba, and Fly.io',
+    tags: ['Python', 'Jieba', 'Fly.io', 'Fish Audio API', 'Next.js'],
   },
   {
     icon: '/slate.png',
