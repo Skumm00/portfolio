@@ -1,9 +1,10 @@
 'use client';
 
-import { Mail } from "lucide-react";
+import { Mail, Shovel } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CLEAR_SNOW_EVENT } from "@/components/ui/snow-bg";
 
 export function Footer() {
   return (
@@ -19,8 +20,17 @@ export function Footer() {
               <a className="inline-flex items-center gap-1" href="https://linkedin.com/in/eden-liang-299625334" target="_blank" rel="noreferrer"><FaLinkedin size={14} /><span className="hover-underline-nudge">LinkedIn</span></a>
             </div>
           </div>
-          <div className="sm:ml-auto">
+          <div className="sm:ml-auto flex items-center gap-3">
             <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(CLEAR_SNOW_EVENT))}
+              className="relative -top-[2px] text-neutral-700 dark:text-neutral-300 hover:-translate-y-0.5 transition-transform"
+              aria-label="Shovel snow"
+              title="Shovel snow"
+            >
+              <Shovel size={14} />
+            </button>
           </div>
         </div>
       </div>

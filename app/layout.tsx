@@ -1,14 +1,9 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import dynamic from 'next/dynamic'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
-
-const ConstellationBg = dynamic(
-  () => import('@/components/ui/constellation-bg').then((mod) => mod.ConstellationBg),
-  { ssr: false }
-)
+import { SnowBg } from '@/components/ui/snow-bg'
 
 const inter = Inter({ subsets: ['latin'], weight: ['200','300'] })
 
@@ -54,7 +49,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider>
-          <ConstellationBg />
+          <SnowBg />
           <div className="relative z-10 pointer-events-auto">
             {children}
           </div>
