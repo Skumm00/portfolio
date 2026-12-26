@@ -1,64 +1,79 @@
 'use client';
 
 import Link from 'next/link';
+import { SiAmd, SiGithub, SiNasa } from 'react-icons/si';
 import ExpandableItem from '@/components/expandable-item';
 import { Footer } from '@/components/footer';
 import { useNavigationBounce } from '@/lib/useNavigationBounce';
 
-const projectData = [
+type Project = {
+  icon: string | null;
+  title: string;
+  subtitle: React.ReactNode;
+  link?: string;
+  githubLink?: string;
+  date: string;
+  description: React.ReactNode[];
+  tags: string[];
+};
+
+const projectData: Project[] = [
   {
-    icon: '/smashspeed.png',
-    title: 'Smashspeed AI',
-    subtitle: 'Viral iOS & Android app to calculate badminton smash speed.',
-    link: 'https://smashspeed.ca',
-    githubLink: 'https://github.com/ed3vv',
-    date: 'July 2025 – Present',
-    description: 'Co-developed a real-time computer vision pipeline for iOS using YOLOv5, CoreML, and Kalman filtering to calculate badminton shuttle speeds with high precision on-device. Achieved 93% model accuracy by labeling 13,000+ images and training on 15,000+ images using NVIDIA A100 GPUs on Google Cloud. Built the fully functional React Native mobile app with 45,000+ downloads across iOS and Android, a viral social media campaign reaching 5M+ views, and a peak ranking of #1 in App Store Sports.',
-    tags: ['Founder', 'React Native', 'CoreML', 'YOLOv5', 'Kalman Filters', 'Python', 'PyTorch', 'iOS', 'Android', 'Machine Learning'],
+    icon: '/crosswordsplus.svg',
+    title: 'CrosswordsPlus',
+    subtitle: 'Global leaderboard and statistics for NYT Mini Crosswords',
+    link: 'https://crosswordsplus.org',
+    date: 'Dec 2025',
+    description: [
+      'Co-developed a far better version of the Mini Crosswords, completely free, with a global leaderboard and updated UX',
+      'Helped set up automated testing and deployment to Azure, error monitoring, and SEO',
+      'Reached 16,000+ monthly active users and Top 10 on Product Hunt',
+    ],
+    tags: ['TypeScript', 'Next.js', 'Supabase', 'PostgreSQL', 'Zod', 'GitHub Actions', 'Azure', 'Sentry', 'Jest'],
   },
   {
-    icon: '/furiousfrogs.svg',
-    title: 'Furious Frogs — FTC Autonomous System',
-    subtitle: 'World-class robot built for FIRST Tech Challenge (FTC 26025)',
-    link: 'https://furiousfrogs.org',
-    date: 'June 2024 – Present',
-    description: 'Developed an autonomous system for the Furious Frogs FTC team (26025) balancing hardware, software, and computer vision. The system reached 2nd in the world out of 100,000+ teams at the World Championships, with the team ranked #1 in Canada for overall stats.',
-    tags: ['Java', 'Computer Vision', 'Robotics', 'FTC', 'Autonomous Systems'],
+    icon: '/scioly.png',
+    title: 'Scio.ly',
+    subtitle: 'Free Science Olympiad practice platform',
+    link: 'https://scio.ly',
+    date: 'Feb 2026 – Present',
+    description: [
+      '#1 Science Olympiad prep platform that helps competitors take practice tests for their events from 400,000+ real competition questions',
+      'Completely free, with 10,000+ monthly users',
+      'As founding developer, designed the question database and a Gemini-powered pipeline that ingests licensed tournament archives with ~98% accuracy',
+      'Officially partnered with SoCal Science Olympiad',
+      <>
+        Led growth on{' '}
+        <a href="https://www.instagram.com/scio.ly/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Instagram</a>
+      </>,
+    ],
+    tags: ['Next.js', 'PostgreSQL', 'Drizzle', 'tRPC', 'Supabase', 'Gemini API'],
   },
   {
-    icon: null,
-    title: 'yelaoshi',
-	link: 'https://yelaoshi.vercel.app',
-    subtitle: 'anki wrapper with text-to-speech for mandarin class',
-    date: '2025',
-    description: 'Built a web app to support anki flashcards, dictation testing, and audio testing. Used Fish audio API, Jieba, and Fly.io',
-    tags: ['Python', 'Jieba', 'Fly.io', 'Fish Audio API', 'Next.js'],
+    icon: '/clicky-windows.svg',
+    title: 'Clicky for Windows',
+    subtitle: 'Open-source AI companion for the Windows desktop',
+    link: 'https://github.com/Skumm00/clicky_windows',
+    date: '',
+    description: [
+      'AI desktop companion that sees your screen, answers typed or spoken questions, and points to what you need to click',
+      'Added Gemini support alongside Claude for understanding the screen, with AssemblyAI for speech-to-text and ElevenLabs for optional voice replies',
+    ],
+    tags: ['C#', '.NET 8', 'WPF', 'Win32', 'Gemini API', 'Claude API', 'AssemblyAI', 'ElevenLabs'],
   },
   {
-    icon: '/slate.png',
-    title: 'Slate',
-    link: 'https://slateplanner.vercel.app',
-    subtitle: 'Minimalist personal planning and productivity app for students',
-    date: '2025',
-    description: 'Designed and built Slate, a minimalist productivity app tailored for students. Features include calendar integration, a focus session tracker, priority listing, and to-do lists. Built with a clean, distraction-free UI using Next.js, TypeScript, TailwindCSS, and React.',
-    tags: ['Next.js', 'TypeScript', 'TailwindCSS', 'React', 'Product Design'],
-  },
-  {
-    icon: '/dmoj.png',
-    title: 'Competitive Programming',
-    link: 'https://dmoj.ca/user/astrangetomato',
-    subtitle: 'Top 5,000 globally on DMOJ out of 200,000+ developers',
-    date: '2022 – Present',
-    description: '2+ years of competitive programming experience on DMOJ (Don Mills Online Judge), a modern online judge for algorithmic problems. Ranked in the top 5,000 globally out of over 200,000 developers. Focused on data structures, graph algorithms, dynamic programming, and combinatorics.',
-    tags: ['Python', 'Java', 'Algorithms', 'Data Structures', 'Dynamic Programming', 'Graph Theory'],
-  },
-  {
-    icon: null,
-    title: 'Tele-Clash',
-    subtitle: 'Hack Camp Finalist — Gesture-based game controller using webcam',
-    date: '2024',
-    description: 'Built a full-fledged gesture-based game controller allowing users to control games (e.g., Clash Royale) using their webcam and hand gestures. Combined MediaPipe, a KNN classifier, and PyAutoGUI/OpenCV to map hand-landmark data to reliable in-game controls. Selected as a finalist at Hack Camp.',
-    tags: ['Python', 'MediaPipe', 'OpenCV', 'PyAutoGUI', 'KNN', 'Computer Vision', 'Hackathon'],
+    icon: '/hackclub.svg',
+    title: 'Stardance Challenge',
+    subtitle: (
+      <>Backend for a Hack Club challenge run with <SiNasa role="img" aria-label="NASA" title="NASA" viewBox="0 8.5 24 7" className="inline align-middle relative -top-[1px] mr-[3px]" style={{ width: 48, height: 14 }} />, <SiAmd role="img" aria-label="AMD" title="AMD" viewBox="0 9 24 6" className="inline align-middle relative -top-[1px] mr-[3px]" style={{ width: 52, height: 13 }} />, and <span className="whitespace-nowrap"><SiGithub aria-hidden className="inline align-middle relative -top-[1px] mr-1" size={16} />GitHub</span></>
+    ),
+    link: 'https://stardance.hackclub.com/',
+    date: 'Summer 2026',
+    description: [
+      'Contributed GitHub and Hackatime API integrations to an existing production Rails codebase',
+      'Helped automate verification of participant code submissions and milestones',
+    ],
+    tags: ['Ruby on Rails', 'GitHub API', 'Hackatime API'],
   },
 ];
 
@@ -82,7 +97,7 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="my-4 border-t border-neutral-200 dark:border-neutral-700" />
+        <div className="h-4" />
 
         {/* Project Items */}
         <div>

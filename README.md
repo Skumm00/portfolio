@@ -1,4 +1,8 @@
-lances portfolio
+# Skand Bajpai — portfolio
 
-i spent 3 hours implementing the cursor effect
+Based on [ed3vv/portfolio](https://github.com/ed3vv/portfolio).
 
+```
+npm install
+npm run dev
+```

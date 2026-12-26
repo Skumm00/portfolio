@@ -15,9 +15,9 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div>◆ Contact:</div>
             <div className="flex items-center flex-wrap gap-2 sm:gap-3 text-neutral-700 dark:text-neutral-300">
-              <a className="inline-flex items-center gap-1" href="mailto:eden.dwliang@gmail.com"><Mail size={14} /><span className="hover-underline-nudge">Email</span></a>
-              <a className="inline-flex items-center gap-1" href="https://github.com/ed3vv" target="_blank" rel="noreferrer"><SiGithub size={14} /><span className="hover-underline-nudge">GitHub</span></a>
-              <a className="inline-flex items-center gap-1" href="https://linkedin.com/in/eden-liang-299625334" target="_blank" rel="noreferrer"><FaLinkedin size={14} /><span className="hover-underline-nudge">LinkedIn</span></a>
+              <a className="inline-flex items-center gap-1" href="mailto:skandhack@gmail.com"><Mail size={14} /><span className="hover-underline-nudge">Email</span></a>
+              <a className="inline-flex items-center gap-1" href="https://github.com/Skumm00" target="_blank" rel="noreferrer"><SiGithub size={14} /><span className="hover-underline-nudge">GitHub</span></a>
+              <a className="inline-flex items-center gap-1" href="https://www.linkedin.com/in/skand-bajpai-5a1b713a9/" target="_blank" rel="noreferrer"><FaLinkedin size={14} /><span className="hover-underline-nudge">LinkedIn</span></a>
             </div>
           </div>
           <div className="sm:ml-auto flex items-center gap-3">

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useNavigationBounce } from "../lib/useNavigationBounce";
+import { SiYcombinator } from "react-icons/si";
 import { Footer } from "@/components/footer";
 
 function Logo({ src, alt, size = 26, className = "" }: { src: string; alt: string; size?: number; className?: string }) {
@@ -26,6 +27,7 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   <span className="relative -top-[1px] leading-none align-middle">{children}</span>
 );
 
+
 export default function Home() {
   const { shouldBounce } = useNavigationBounce('home');
 
@@ -37,7 +39,7 @@ export default function Home() {
         {/* Header */}
         <div className="text-sm sm:text-base leading-tight space-y-3">
           <div className="flex items-center justify-between">
-            <h1 className="underline underline-offset-[3px] font-extralight">◆ Eden Liang</h1>
+            <h1 className="underline underline-offset-[3px] font-extralight">◆ Skand Bajpai</h1>
             <div className="flex items-center gap-2 font-extralight">
               <Link href="/projects" className={`hover-underline-nudge ${shouldBounce('projects') ? 'nav-bounce-delayed' : ''}`}>Projects</Link>
               <span className="text-neutral-400 dark:text-neutral-600">|</span>
@@ -47,34 +49,21 @@ export default function Home() {
 
           {/* Introduction Section */}
           <div className="py-1">
-            hi! im eden, a 17 year old from vancouver who loves math, learning and building stuff. im interested in building things that are useful to others. outside of school and coding i like playing badminton and the piano. hope you find what you're looking for here!
+            hi! i'm skand, a sophomore at foothill high school who loves building apps people actually use. outside of school and coding, i like refereeing soccer games and playing basketball. feel free to reach out!
           </div>
           
           <div className="my-3 border-t border-neutral-200 dark:border-neutral-700" />
 
-          <div>◆ Currently:</div>
-          <div>↳ Intern @  <span className="inline-flex items-center align-middle gap-1"><Logo src="/clutchapp.png" alt="Clutch" /><Label><a href="https://www.clutchapp.io" target="_blank" rel="noreferrer" className="hover-underline-nudge">Clutch</a></Label></span></div>
-          <div>↳ Research @  <span className="inline-flex items-center align-middle gap-1"><Logo src="/algoverse.jpeg" alt="Algoverse AI" /><Label><a href="https://algoverseairesearch.org" target="_blank" rel="noreferrer" className="hover-underline-nudge">Algoverse AI</a></Label></span></div>
-          <div>↳ Cofounder, COO — <span className="inline-flex items-center align-middle gap-1"><Logo src="/smashspeed.png" alt="Smashspeed" /><Label><a href="https://smashspeed.ca" target="_blank" rel="noreferrer" className="hover-underline-nudge">Smashspeed AI</a></Label></span></div>
-          <div className="ml-4">↳ Real-time CV pipeline for badminton bird speed detection</div>
-          <div className="ml-4">↳ Fully functionable react native mobile app + yolov5 with 93% accuracy</div>
-          
-          <div>↳ Cofounder, CFO — <span className="inline-flex items-center align-middle gap-1"><Logo src="/stemsphere.png" alt="Stemsphere" /><Label><a href="https://stemsf.org" target="_blank" rel="noreferrer" className="hover-underline-nudge">Stemsphere</a></Label></span></div>
-          <div className="ml-4">↳ Non-profit promoting CS education, reaching 600+ students</div>
-        </div>
-
-        <div className="my-3 border-t border-neutral-200 dark:border-neutral-700" />
-
-        {/* Highlights */}
-        <div className="text-sm sm:text-base leading-tight space-y-3">
           <div>◆ Highlights:</div>
-          <div>↳ <span className="inline-flex items-center align-middle gap-1"><Logo src="/smashspeed.png" alt="Smashspeed" /><Label><a href="https://smashspeed.ca" target="_blank" rel="noreferrer" className="hover-underline-nudge">Smashspeed</a></Label></span> — badminton speed tracker, <span className="font-bold slight-italic">50K+ users, 5M+ views</span></div>
-          <div className="ml-4">↳ <span className="font-bold slight-italic">150K hand-annotated images → built with TrackNetV3</span></div>
-          <div className="ml-4">↳ <span className="font-bold slight-italic">Fully functionable react native mobile app</span></div>
-          <div>↳ Developer — <span className="inline-flex items-center align-middle gap-1"><Logo src="/furiousfrogs.svg" alt="Furious Frogs" /><Label><a href="https://furiousfrogs.org" target="_blank" rel="noreferrer" className="hover-underline-nudge">Furious Frogs (FTC 26025)</a></Label></span></div>
-          <div className="ml-4">↳ Autonomous robot system — <span className="font-bold slight-italic">Qualified for world championships, #1 in Canada</span></div>
-          <div>↳ Competitive programming on <span className="inline-flex items-center align-middle gap-1"><Logo src="/dmoj.png" alt="DMOJ" /><Label><a href="https://dmoj.ca/user/astrangetomato" target="_blank" rel="noreferrer" className="hover-underline-nudge font-bold">DMOJ</a></Label></span> — <span className="font-bold slight-italic">top 5,000 globally out of 200,000</span></div>
-          <div>↳ <a href="https://badmintoncanada.tournamentsoftware.com/sport/winners.aspx?id=57efbeb1-40d8-4b47-9e5d-1e9f2a5370c3" target="_blank" rel="noreferrer" className="hover-underline-nudge font-bold">National title</a> in badminton!</div>
+          <div>↳ <span className="font-bold">SWE &amp; Growth Intern</span> @ <span className="inline-flex items-center align-middle gap-1"><Logo src="/magichour.svg" alt="Magic Hour" className="dark:invert" /><Label><a href="https://magichour.ai" target="_blank" rel="noreferrer" className="hover-underline-nudge">Magic Hour</a></Label></span> (YC W24)</div>
+          <div className="ml-4">↳ Contributing to and building projects on the Magic Hour API, and sharing them with developers</div>
+          <div>↳ <span className="font-bold">Cofounder</span> of <span className="inline-flex items-center align-middle gap-1"><Logo src="/crosswordsplus.svg" alt="CrosswordsPlus" /><Label><a href="https://crosswordsplus.org" target="_blank" rel="noreferrer" className="hover-underline-nudge">CrosswordsPlus</a></Label></span></div>
+          <div className="ml-4">↳ <span className="font-bold slight-italic">16,000+ monthly active users, Top 10 on Product Hunt</span></div>
+          <div>↳ <span className="font-bold">Founding Developer</span> of <span className="inline-flex items-center align-middle gap-1"><Logo src="/scioly.png" alt="Scio.ly" /><Label><a href="https://scio.ly" target="_blank" rel="noreferrer" className="hover-underline-nudge">Scio.ly</a></Label></span></div>
+          <div className="ml-4">↳ Free Science Olympiad prep platform with practice tests built from real competition questions</div>
+          <div>↳ <span className="font-bold">Top 10</span> at a <span className="inline-flex items-center align-middle gap-1"><SiYcombinator aria-hidden size={18} color="#F0652F" className="relative -top-[1px]" /><Label>YC Hackathon</Label></span></div>
+          <div>↳ <span className="font-bold">Tat Peptide Research</span> @ <span className="inline-flex items-center align-middle gap-1"><Logo src="/sjsu.svg" alt="SJSU" /><Label><a href="https://www.sjsu.edu" target="_blank" rel="noreferrer" className="hover-underline-nudge">SJSU</a></Label></span></div>
+          <div className="ml-4">↳ Molecular dynamics simulations of HIV-1 Tat in the Lustig Lab</div>
         </div>
 
         <Footer />

@@ -7,11 +7,11 @@ import Link from 'next/link';
 interface ExpandableItemProps {
   icon: string | React.ReactNode | null;
   title: string;
-  subtitle: string;
+  subtitle: React.ReactNode;
   link?: string;
   githubLink?: string;
   date: string;
-  description: string | React.ReactNode;
+  description: React.ReactNode[];
   tags: string[];
 }
 
@@ -25,7 +25,7 @@ export default function ExpandableItem({
   description,
   tags,
 }: ExpandableItemProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
   const isImagePath = typeof icon === 'string' && icon != null && (icon.includes('/') || icon.includes('.'));
   const isInternalLink = link?.startsWith('/');
 
@@ -124,7 +124,7 @@ export default function ExpandableItem({
             )}
           </div>
           <div className="flex-1 min-w-0 space-y-0.5">
-            <h3 className="text-sm sm:text-[0.95rem] font-normal">
+            <h3 className="text-sm sm:text-[0.95rem] font-bold">
               {titleContent}
             </h3>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 group-hover:text-neutral-800 dark:group-hover:text-neutral-200 transition-colors">
@@ -139,9 +139,11 @@ export default function ExpandableItem({
 
       {isExpanded && (
         <div className="pl-[80px] space-y-3">
-          <div className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            {description}
-          </div>
+          <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            {description.map((point, index) => (
+              <li key={index}>{point}</li>
+            ))}
+          </ul>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
               <span

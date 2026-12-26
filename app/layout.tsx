@@ -8,19 +8,17 @@ import { SnowBg } from '@/components/ui/snow-bg'
 const inter = Inter({ subsets: ['latin'], weight: ['200','300'] })
 
 export const metadata: Metadata = {
-  title: "Eden Liang",
-  description: 'Builder and student based in Vancouver',
+  title: "Skand Bajpai",
+  description: 'Builder and student based in the Bay Area',
   icons: { icon: '/favicon.png' },
   openGraph: {
-    title: "Eden Liang",
-    description: 'Builder and student based in Vancouver',
-    images: ['/puzzle.jpg'],
+    title: "Skand Bajpai",
+    description: 'Builder and student based in the Bay Area',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: "Eden Liang",
-    description: 'Builder and student based in Vancouver',
-    images: ['/puzzle.jpg'],
+    card: 'summary',
+    title: "Skand Bajpai",
+    description: 'Builder and student based in the Bay Area',
   },
 }
 
