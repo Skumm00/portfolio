@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { asset } from '@/lib/asset';
 import Link from 'next/link';
 
 interface ExpandableItemProps {
@@ -110,7 +111,7 @@ export default function ExpandableItem({
             ) : typeof icon === 'string' ? (
               isImagePath ? (
                 <Image
-                  src={icon as string}
+                  src={asset(icon as string)}
                   alt={`${title} icon`}
                   width={40}
                   height={40}

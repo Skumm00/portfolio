@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { SiAmd, SiGithub, SiNasa } from 'react-icons/si';
 import ExpandableItem from '@/components/expandable-item';
 import { Footer } from '@/components/footer';
+import { asset } from '@/lib/asset';
 import { useNavigationBounce } from '@/lib/useNavigationBounce';
 
 type Project = {
@@ -92,7 +93,7 @@ export default function Projects() {
             <div className="flex items-center gap-2 font-extralight">
               <Link href="/" className="hover-underline-nudge">Home</Link>
               <span className="text-neutral-400 dark:text-neutral-600">|</span>
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={`hover-underline-nudge ${shouldBounce('resume') ? 'nav-bounce-delayed' : ''}`}>Resume</a>
+              <a href={asset("/resume.pdf")} target="_blank" rel="noopener noreferrer" className={`hover-underline-nudge ${shouldBounce('resume') ? 'nav-bounce-delayed' : ''}`}>Resume</a>
             </div>
           </div>
         </div>

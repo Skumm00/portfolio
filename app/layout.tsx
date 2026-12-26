@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { Analytics } from '@vercel/analytics/next'
+import { asset } from '@/lib/asset'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SnowBg } from '@/components/ui/snow-bg'
 
@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], weight: ['200','300'] })
 export const metadata: Metadata = {
   title: "Skand Bajpai",
   description: 'Builder and student based in the Bay Area',
-  icons: { icon: '/favicon.png' },
+  icons: { icon: asset('/favicon.png') },
   openGraph: {
     title: "Skand Bajpai",
     description: 'Builder and student based in the Bay Area',
@@ -51,7 +51,6 @@ export default function RootLayout({
           <div className="relative z-10 pointer-events-auto">
             {children}
           </div>
-          <Analytics />
         </ThemeProvider>
       </body>
     </html>

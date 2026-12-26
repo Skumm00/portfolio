@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useNavigationBounce } from "../lib/useNavigationBounce";
 import { SiYcombinator } from "react-icons/si";
 import { Footer } from "@/components/footer";
+import { asset } from '@/lib/asset';
 
 function Logo({ src, alt, size = 26, className = "" }: { src: string; alt: string; size?: number; className?: string }) {
   return (
     <span className="inline-flex items-center align-middle relative -top-[1px]">
       <Image
-        src={src}
+        src={asset(src)}
         alt={alt}
         width={size}
         height={size}
@@ -43,7 +44,7 @@ export default function Home() {
             <div className="flex items-center gap-2 font-extralight">
               <Link href="/projects" className={`hover-underline-nudge ${shouldBounce('projects') ? 'nav-bounce-delayed' : ''}`}>Projects</Link>
               <span className="text-neutral-400 dark:text-neutral-600">|</span>
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={`hover-underline-nudge ${shouldBounce('resume') ? 'nav-bounce-delayed-more' : ''}`}>Resume</a>
+              <a href={asset("/resume.pdf")} target="_blank" rel="noopener noreferrer" className={`hover-underline-nudge ${shouldBounce('resume') ? 'nav-bounce-delayed-more' : ''}`}>Resume</a>
             </div>
           </div>
 
