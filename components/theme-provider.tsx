@@ -19,14 +19,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('theme') as Theme | null;
-      return savedTheme || 'dark';
+      return savedTheme || 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
     // Apply theme immediately on mount (without transition)
-    const savedTheme = (localStorage.getItem('theme') as Theme | null) || 'dark';
+    const savedTheme = (localStorage.getItem('theme') as Theme | null) || 'light';
     setTheme(savedTheme);
     document.documentElement.classList.toggle('dark', savedTheme === 'dark');
   }, []);
