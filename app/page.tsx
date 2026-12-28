@@ -64,7 +64,7 @@ export default function Home() {
           <div className="ml-4">↳ Free Science Olympiad prep platform with practice tests built from real competition questions</div>
           <div>↳ <span className="font-bold">Top 10</span> at a <span className="inline-flex items-center align-middle gap-1"><SiYcombinator aria-hidden size={18} color="#F0652F" className="relative -top-[1px]" /><Label>YC Hackathon</Label></span></div>
           <div>↳ <span className="font-bold">Tat Peptide Research</span> @ <span className="inline-flex items-center align-middle gap-1"><Logo src="/sjsu.svg" alt="SJSU" /><Label><a href="https://www.sjsu.edu" target="_blank" rel="noreferrer" className="hover-underline-nudge">SJSU</a></Label></span></div>
-          <div className="ml-4">↳ Molecular dynamics simulations of HIV-1 Tat in the Lustig Lab</div>
+          <div className="ml-4">↳ Designing modified HIV-1 Tat peptides that block viral transcription, and porting the lab&apos;s <a href="https://www.sjsu.edu/people/brooke.lustig/courses/chem298/s1/Lustig02.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Hsieh method</a> from the cattle version of the virus to the human one — ranking variants without multi-day GPU runs</div>
         </div>
 
         <Footer />
